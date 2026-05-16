@@ -10,6 +10,14 @@ This project is a high-fidelity **phishing simulation environment** designed for
 - **Educational Feedback**: Immediate "You've been phished" page with tips on spotting fake sites.
 - **Admin Dashboard**: Centralized portal to monitor results and review phishing educational topics.
 
+## 📖 Documentation
+
+Detailed guides are available for different roles:
+
+- **[User Guide](docs/USER_GUIDE.md)**: For students participating in the training.
+- **[Administrator Guide](docs/ADMIN_GUIDE.md)**: For trainers and lab managers.
+- **[Developer Guide](docs/DEVELOPER_GUIDE.md)**: For extending and maintaining the lab.
+
 ## Admin Access
 
 To view the captured training results:

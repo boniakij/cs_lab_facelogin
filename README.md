@@ -17,6 +17,7 @@ Detailed guides are available for different roles:
 - **[User Guide](docs/USER_GUIDE.md)**: For students participating in the training.
 - **[Administrator Guide](docs/ADMIN_GUIDE.md)**: For trainers and lab managers.
 - **[Developer Guide](docs/DEVELOPER_GUIDE.md)**: For extending and maintaining the lab.
+- **[Contribution Guide](CONTRIBUTING.md)**: For those looking to improve the project.
 
 ## Admin Access
 

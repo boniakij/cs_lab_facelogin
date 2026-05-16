@@ -24,10 +24,28 @@ php -S localhost:8080
 
 Open: http://localhost:8080
 
+## Run With Docker
+
+Build image:
+
+```bash
+docker build -t php-login-training .
+```
+
+Run container:
+
+```bash
+docker run --rm -p 8080:8080 php-login-training
+```
+
+Open: http://localhost:8080
+
 ## Files
 
 - `index.php` - PHP page + fake validation flow
 - `assets/css/style.css` - responsive styling
+- `Dockerfile` - image build definition for Apache + PHP
+- `.dockerignore` - excludes unnecessary files from build context
 
 ## Important
 

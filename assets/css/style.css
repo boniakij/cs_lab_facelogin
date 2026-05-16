@@ -203,6 +203,22 @@ button:hover {
     font-size: 1.1rem;
 }
 
+.export-btn {
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 0.52rem 0.75rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #2f1900;
+    background: linear-gradient(120deg, var(--accent), var(--accent-strong));
+}
+
+.export-btn:hover {
+    filter: saturate(1.05);
+}
+
 .report-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

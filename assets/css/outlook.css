@@ -1,0 +1,112 @@
+body {
+    background-color: #f2f2f2;
+    font-family: "Segoe UI", "Helvetica Neue", "Lucida Grande", "Roboto", "Ebrima", "Nirmala UI", "Gadugi", "Segoe Xbox Symbol", "Segoe UI Symbol", "Meiryo UI", "Khmer UI", "Tunga", "Lao UI", "Raavi", "Iskoola Pota", "Latha", "Leelawadee", "Microsoft YaHei UI", "Microsoft JhengHei UI", "Malgun Gothic", "Estrangelo Edessa", "Microsoft Himalaya", "Microsoft New Tai Lue", "Microsoft PhagsPa", "Microsoft Tai Le", "Microsoft Yi Baiti", "Mongolian Baiti", "MV Boli", "Myanmar Text", "Cambria Math";
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.login-box {
+    background: white;
+    padding: 44px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo {
+    margin-bottom: 20px;
+}
+
+.logo img {
+    width: 108px;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1b1b1b;
+}
+
+p {
+    font-size: 15px;
+    margin-bottom: 20px;
+    color: #1b1b1b;
+}
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 8px 0;
+    margin-bottom: 12px;
+    border: none;
+    border-bottom: 1px solid #666;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-bottom-color: #0067b8;
+}
+
+.links {
+    margin-top: 12px;
+    margin-bottom: 20px;
+}
+
+.links p {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.links a {
+    color: #0067b8;
+    text-decoration: none;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+.button-group {
+    display: flex;
+    justify-content: flex-end;
+}
+
+button {
+    background-color: #0067b8;
+    color: white;
+    border: none;
+    padding: 8px 32px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #005da6;
+}
+
+.footer {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 12px;
+    color: #666;
+}
+
+.footer a {
+    color: #666;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}

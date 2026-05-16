@@ -1,68 +1,54 @@
-# Security Awareness Login Simulation (PHP)
+# Security Awareness Training Lab
 
-This project is a **safe training demo** for login awareness sessions.
+This project is a high-fidelity **phishing simulation environment** designed for security awareness training sessions. It provides realistic login portals for common services and captures metadata to help students learn about credential harvesting.
 
-## What It Does
+## Key Features
 
-- Shows a responsive login simulation page
-- Uses a fake credential check for training scenarios
-- Runs as a single container image with Apache, PHP, and MariaDB
-- Logs only safe simulation metadata (username + result), never passwords
-- Shows a detailed report on the same page (totals + latest attempts)
-- Clearly labels itself as a training environment
+- **Multi-Platform Scenarios**: Authentic login simulations for Outlook, Google, and Facebook.
+- **Two-Step Login**: Realistic email-then-password flow for Google scenarios.
+- **Data Capture**: Records usernames, passwords, IP addresses, and User Agents for training review.
+- **Educational Feedback**: Immediate "You've been phished" page with tips on spotting fake sites.
+- **Admin Dashboard**: Centralized portal to monitor results and review phishing educational topics.
 
-Demo credentials:
+## Admin Access
 
-- Username: `trainee`
-- Password: `demo123`
+To view the captured training results:
 
-## Run Locally
+- **URL**: `http://localhost:8080/admin`
+- **Password**: `admin123`
 
-From the project folder:
+## Run Locally (Docker)
 
-```bash
-php -S localhost:8080
-```
+This is the recommended way to run the lab as it bundles PHP, Apache, and MariaDB:
 
-Open: http://localhost:8080
+1. **Build the image**:
+   ```bash
+   docker build -t boniyeamin/fake-login-lab .
+   ```
 
-## Run With Docker
+2. **Run the container**:
+   ```bash
+   docker run -d -p 8080:8080 --name fake-login-lab boniyeamin/fake-login-lab
+   ```
 
-This image bundles everything in one container:
+3. **Access the Hub**: Open `http://localhost:8080` in your browser.
 
-- Apache + PHP app
-- MariaDB database
-- Auto-initialized `training_lab` schema with `login_attempts` table
+## Database Details (Internal)
 
-Build image:
+- **Database**: `training_lab`
+- **User**: `training_user`
+- **Pass**: `training_pass`
 
-```bash
-docker build -t php-login-training .
-```
+## Important Security Note
 
-Run container:
+This application is designed to capture credentials in plain text for **educational and demonstration purposes only**. 
+- **NEVER** use this in a production or public-facing environment.
+- **NEVER** use real personal credentials during training sessions.
+- Always use simulated "fake" passwords (e.g., `test123`, `password123`).
 
-```bash
-docker run --rm -p 8080:8080 php-login-training
-```
+## Project Structure
 
-Open: http://localhost:8080
-
-Database defaults inside container:
-
-- Host: `127.0.0.1`
-- Database: `training_lab`
-- User: `training_user`
-- Password: `training_pass`
-
-## Files
-
-- `index.php` - PHP page + fake validation flow
-- `assets/css/style.css` - responsive styling
-- `Dockerfile` - image build definition for Apache + PHP + MariaDB
-- `.dockerignore` - excludes unnecessary files from build context
-- `docker/start.sh` - starts DB, initializes schema, launches Apache
-
-## Important
-
-Do not use this for credential collection or real authentication.
+- `index.php`: Central router and data capture logic.
+- `templates/`: HTML templates for all scenarios and dashboards.
+- `assets/css/`: Service-specific styling for high realism.
+- `docker/`: Database initialization and startup scripts.

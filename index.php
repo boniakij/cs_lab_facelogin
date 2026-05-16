@@ -15,6 +15,9 @@ $dbPass = getenv('DB_PASS') ?: 'training_pass';
 $dbName = getenv('DB_NAME') ?: 'training_lab';
 $dbConnected = false;
 $attemptCount = null;
+$successCount = 0;
+$errorCount = 0;
+$latestAttempts = [];
 
 $db = @new mysqli($dbHost, $dbUser, $dbPass, $dbName);
 if (!$db->connect_errno) {
@@ -51,6 +54,28 @@ if ($dbConnected) {
         $attemptCount = (int) ($row['total'] ?? 0);
         $result->free();
     }
+
+    $summary = $db->query("SELECT result, COUNT(*) AS total FROM login_attempts GROUP BY result");
+    if ($summary) {
+        while ($row = $summary->fetch_assoc()) {
+            if (($row['result'] ?? '') === 'success') {
+                $successCount = (int) ($row['total'] ?? 0);
+            }
+            if (($row['result'] ?? '') === 'error') {
+                $errorCount = (int) ($row['total'] ?? 0);
+            }
+        }
+        $summary->free();
+    }
+
+    $attemptRows = $db->query('SELECT id, username, result, created_at FROM login_attempts ORDER BY id DESC LIMIT 20');
+    if ($attemptRows) {
+        while ($row = $attemptRows->fetch_assoc()) {
+            $latestAttempts[] = $row;
+        }
+        $attemptRows->free();
+    }
+
     $db->close();
 }
 ?>
@@ -131,6 +156,59 @@ if ($dbConnected) {
                 <p class="footnote">
                     Safety note: This demo validates hardcoded sample values and never stores passwords.
                 </p>
+
+                <section class="report" aria-label="Simulation report">
+                    <h3>Detailed Report</h3>
+                    <?php if (!$dbConnected): ?>
+                        <p class="report-empty">Database is offline, so report data is not available.</p>
+                    <?php else: ?>
+                        <div class="report-stats">
+                            <div class="stat-box">
+                                <span>Total</span>
+                                <strong><?php echo htmlspecialchars((string) ($attemptCount ?? 0), ENT_QUOTES, 'UTF-8'); ?></strong>
+                            </div>
+                            <div class="stat-box success">
+                                <span>Success</span>
+                                <strong><?php echo htmlspecialchars((string) $successCount, ENT_QUOTES, 'UTF-8'); ?></strong>
+                            </div>
+                            <div class="stat-box error">
+                                <span>Failed</span>
+                                <strong><?php echo htmlspecialchars((string) $errorCount, ENT_QUOTES, 'UTF-8'); ?></strong>
+                            </div>
+                        </div>
+
+                        <?php if (count($latestAttempts) === 0): ?>
+                            <p class="report-empty">No attempts recorded yet.</p>
+                        <?php else: ?>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Username</th>
+                                            <th>Result</th>
+                                            <th>Timestamp</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php foreach ($latestAttempts as $attempt): ?>
+                                            <tr>
+                                                <td><?php echo htmlspecialchars((string) ($attempt['id'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></td>
+                                                <td><?php echo htmlspecialchars((string) ($attempt['username'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></td>
+                                                <td>
+                                                    <span class="result-pill <?php echo (($attempt['result'] ?? '') === 'success') ? 'success' : 'error'; ?>">
+                                                        <?php echo htmlspecialchars((string) ($attempt['result'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>
+                                                    </span>
+                                                </td>
+                                                <td><?php echo htmlspecialchars((string) ($attempt['created_at'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                </section>
             </div>
         </section>
     </main>

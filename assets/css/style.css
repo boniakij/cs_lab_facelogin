@@ -101,7 +101,7 @@ h1 {
 }
 
 .card {
-    width: min(100%, 440px);
+    width: min(100%, 760px);
     background: var(--panel);
     color: var(--text-main);
     border-radius: 24px;
@@ -192,6 +192,104 @@ button:hover {
     font-size: 0.86rem;
 }
 
+.report {
+    margin-top: 1.35rem;
+    border-top: 1px solid #d7dced;
+    padding-top: 1rem;
+}
+
+.report h3 {
+    margin: 0 0 0.8rem;
+    font-size: 1.1rem;
+}
+
+.report-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 0.9rem;
+}
+
+.stat-box {
+    border-radius: 12px;
+    padding: 0.7rem;
+    background: #eceff8;
+}
+
+.stat-box span {
+    display: block;
+    font-size: 0.82rem;
+    color: #4f5774;
+}
+
+.stat-box strong {
+    font-size: 1.1rem;
+}
+
+.stat-box.success {
+    background: rgba(11, 141, 96, 0.13);
+}
+
+.stat-box.error {
+    background: rgba(194, 53, 40, 0.14);
+}
+
+.report-empty {
+    margin: 0;
+    color: #58607f;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid #d7dced;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 0.62rem 0.7rem;
+    border-bottom: 1px solid #e3e7f2;
+    white-space: nowrap;
+}
+
+th {
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #50597b;
+    background: #f3f5fc;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+.result-pill {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.2rem 0.52rem;
+    text-transform: capitalize;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.result-pill.success {
+    color: #0b6b4a;
+    background: rgba(11, 141, 96, 0.14);
+}
+
+.result-pill.error {
+    color: #8c241d;
+    background: rgba(194, 53, 40, 0.14);
+}
+
 @keyframes riseIn {
     from {
         opacity: 0;
@@ -236,5 +334,9 @@ button:hover {
     .card {
         border-radius: 16px;
         padding: 1.25rem;
+    }
+
+    .report-stats {
+        grid-template-columns: 1fr;
     }
 }

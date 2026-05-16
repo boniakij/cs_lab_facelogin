@@ -8,6 +8,7 @@ This project is a **safe training demo** for login awareness sessions.
 - Uses a fake credential check for training scenarios
 - Runs as a single container image with Apache, PHP, and MariaDB
 - Logs only safe simulation metadata (username + result), never passwords
+- Shows a detailed report on the same page (totals + latest attempts)
 - Clearly labels itself as a training environment
 
 Demo credentials:

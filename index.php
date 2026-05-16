@@ -9,6 +9,19 @@ $demoPassword = 'demo123';
 $status = null;
 $message = '';
 
+$dbHost = getenv('DB_HOST') ?: '127.0.0.1';
+$dbUser = getenv('DB_USER') ?: 'training_user';
+$dbPass = getenv('DB_PASS') ?: 'training_pass';
+$dbName = getenv('DB_NAME') ?: 'training_lab';
+$dbConnected = false;
+$attemptCount = null;
+
+$db = @new mysqli($dbHost, $dbUser, $dbPass, $dbName);
+if (!$db->connect_errno) {
+    $dbConnected = true;
+    $db->set_charset('utf8mb4');
+}
+
 if ($submitted) {
     if ($username === '' || $password === '') {
         $status = 'error';
@@ -20,6 +33,25 @@ if ($submitted) {
         $status = 'error';
         $message = 'Simulation failed: invalid training credentials.';
     }
+
+    if ($dbConnected) {
+        $stmt = $db->prepare('INSERT INTO login_attempts (username, result) VALUES (?, ?)');
+        if ($stmt) {
+            $stmt->bind_param('ss', $username, $status);
+            $stmt->execute();
+            $stmt->close();
+        }
+    }
+}
+
+if ($dbConnected) {
+    $result = $db->query('SELECT COUNT(*) AS total FROM login_attempts');
+    if ($result) {
+        $row = $result->fetch_assoc();
+        $attemptCount = (int) ($row['total'] ?? 0);
+        $result->free();
+    }
+    $db->close();
 }
 ?>
 <!DOCTYPE html>
@@ -59,6 +91,14 @@ if ($submitted) {
                 <h2>Sign In</h2>
                 <p class="sub">Practice identifying suspicious login prompts in a safe lab.</p>
 
+                <p class="sub">
+                    Database status:
+                    <?php echo $dbConnected ? 'connected' : 'offline'; ?>
+                    <?php if ($attemptCount !== null): ?>
+                        | Total simulation attempts: <?php echo htmlspecialchars((string) $attemptCount, ENT_QUOTES, 'UTF-8'); ?>
+                    <?php endif; ?>
+                </p>
+
                 <?php if ($status !== null): ?>
                     <div class="notice <?php echo htmlspecialchars($status, ENT_QUOTES, 'UTF-8'); ?>" role="alert">
                         <?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?>
@@ -89,7 +129,7 @@ if ($submitted) {
                 </form>
 
                 <p class="footnote">
-                    Safety note: This demo validates against hardcoded sample values and never writes credentials to disk.
+                    Safety note: This demo validates hardcoded sample values and never stores passwords.
                 </p>
             </div>
         </section>

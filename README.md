@@ -5,8 +5,9 @@ This project is a **safe training demo** for login awareness sessions.
 ## What It Does
 
 - Shows a responsive login simulation page
-- Uses a fake in-memory credential check only
-- Does **not** write usernames/passwords to files or a database
+- Uses a fake credential check for training scenarios
+- Runs as a single container image with Apache, PHP, and MariaDB
+- Logs only safe simulation metadata (username + result), never passwords
 - Clearly labels itself as a training environment
 
 Demo credentials:
@@ -26,6 +27,12 @@ Open: http://localhost:8080
 
 ## Run With Docker
 
+This image bundles everything in one container:
+
+- Apache + PHP app
+- MariaDB database
+- Auto-initialized `training_lab` schema with `login_attempts` table
+
 Build image:
 
 ```bash
@@ -40,12 +47,20 @@ docker run --rm -p 8080:8080 php-login-training
 
 Open: http://localhost:8080
 
+Database defaults inside container:
+
+- Host: `127.0.0.1`
+- Database: `training_lab`
+- User: `training_user`
+- Password: `training_pass`
+
 ## Files
 
 - `index.php` - PHP page + fake validation flow
 - `assets/css/style.css` - responsive styling
-- `Dockerfile` - image build definition for Apache + PHP
+- `Dockerfile` - image build definition for Apache + PHP + MariaDB
 - `.dockerignore` - excludes unnecessary files from build context
+- `docker/start.sh` - starts DB, initializes schema, launches Apache
 
 ## Important
 
